@@ -1,0 +1,94 @@
+/*
+ * Design tokens: the ONLY file allowed to hold literal colours, sizes, fonts and durations.
+ * Status: DRAFT foundations, neutral placeholders until the brand is defined.
+ * Name tokens by role, not by value.
+ */
+:root {
+  /* Colour: text */
+  --color-text: #1c1b1f;
+  --color-text-muted: #5f5d66;
+  --color-text-placeholder: #8b8893;
+  --color-text-disabled: #a9a6b0;
+  --color-on-primary: #fff;
+
+  /* Colour: grounds and lines */
+  --color-surface: #fff;
+  --color-fill-1: #f6f6f8;
+  --color-fill-2: #ededf1;
+  --color-border: #1c1b1f1f;
+  --color-border-hover: #1c1b1f47;
+  --color-divider: #1c1b1f14;
+  --color-tint-hover: #1c1b1f0a;
+  --color-tint-selected: #1c1b1f14;
+  --color-tint-pressed: #1c1b1f1f;
+  --color-overlay: #1c1b1f80;
+
+  /* Colour: action and focus */
+  --color-primary: #3b4cca;
+  --color-primary-hover: #3240ad;
+  --color-primary-pressed: #293590;
+  --color-focus: #3b4cca;
+
+  /* Colour: status */
+  --color-success: #1e7f4f;
+  --color-success-bg: #e6f4ec;
+  --color-success-text: #155f3a;
+  --color-warn: #a86400;
+  --color-warn-bg: #fdf1de;
+  --color-warn-text: #7a4900;
+  --color-danger: #c0362c;
+  --color-danger-bg: #fbeae8;
+  --color-danger-text: #962a22;
+
+  /* Type */
+  --font-sans: system-ui, -apple-system, 'Segoe UI', roboto, sans-serif;
+  --font-mono: ui-monospace, 'Cascadia Code', consolas, monospace;
+  --text-small: 0.875rem;
+  --text-body: 1rem;
+  --text-lead: 1.25rem;
+  --text-title: 1.75rem;
+  --text-display: clamp(2.25rem, 1.5rem + 3vw, 3.5rem);
+  --leading-tight: 1.15;
+  --leading-body: 1.5;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-bold: 700;
+
+  /* Spacing (4px base) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-24: 6rem;
+
+  /* Radius and lines */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 1rem;
+  --radius-full: 999rem;
+  --border-width: 1px;
+  --focus-width: 2px;
+
+  /* Shadows: floating pieces only */
+  --shadow: 0 4px 12px #1c1b1f1f;
+  --shadow-strong: 0 16px 40px #1c1b1f33;
+
+  /* Layout */
+  --width-prose: 42rem;
+  --width-content: 72rem;
+
+  /* Motion */
+  --duration-quick: 150ms;
+  --duration-fast: 250ms;
+  --duration-medium: 350ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+}
+
+/*
+ * Breakpoints cannot be CSS variables. The only allowed media query widths are
+ * 48rem and 64rem, enforced in stylelint.config.mjs.
+ */

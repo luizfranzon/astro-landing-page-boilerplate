@@ -20,3 +20,14 @@ Consult these guides before working on related tasks:
 - [Adding or managing content](https://docs.astro.build/en/guides/content-collections/)
 - [Adding styles or using Tailwind](https://docs.astro.build/en/guides/styling/)
 - [Supporting multiple languages](https://docs.astro.build/en/guides/internationalization/)
+
+## Design tokens
+
+- Every colour, size, font, shadow and duration comes from the files listed in `tokens.config.mjs`. No literals anywhere else.
+- Allowed without a token: `0`, `%`, `fr`, viewport units for layout, and the breakpoints `48rem` / `64rem`.
+- Missing a value? Ask before adding a token; name it by role.
+- Never loosen `stylelint.config.mjs`, `tokens.config.mjs`, `eslint.config.js`, `.oxlintrc.json`, `.oxfmtrc.json`, `scripts/check-tokens*`, `packages/` or `.claude/` to make a check pass.
+
+## Verification
+
+Run `npm run validate` before saying a task is done, and show its output.

@@ -1,43 +1,46 @@
-# Astro Starter Kit: Minimal
+# Astro Landing Page Boilerplate
+
+Minimal [Astro](https://docs.astro.build) starting point for landing pages. Requires Node >= 22.23.4.
 
 ```sh
-npm create astro@latest -- --template minimal
+npm install
+npm run dev      # http://localhost:4321
+npm run build    # outputs to ./dist/
+npm run preview  # serves the build locally
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Contributing
 
-## 🚀 Project Structure
+1. Install the dependencies with `npm install`.
+2. Make your change.
+3. Before committing, run:
 
-Inside of your Astro project, you'll see the following folders and files:
+   ```sh
+   npm run validate
+   ```
 
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+   It formats the code, then runs type checks, linting (including the design token rules), Knip, the tests and the build. Commit whatever the formatter changed.
+
+4. Open a pull request. CI runs `npm run verify`, which is the same list of checks without rewriting files.
+
+### Design tokens
+
+Do not type colours, sizes, fonts, shadows or durations directly into your code. Use the variables defined in `src/styles/tokens.css`:
+
+```css
+/* Fails the lint: hardcoded values */
+h1 {
+  color: #3b4cca;
+  padding: 16px;
+}
+
+/* Passes: values come from tokens */
+h1 {
+  color: var(--color-primary);
+  padding: var(--space-4);
+}
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+Raw values are allowed only in the token files listed in `tokens.config.mjs`, so a change there applies to the whole site. To split the tokens into several files, add each path to that list and `@import` the CSS files in `src/styles/global.css`.
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+Do not silence a rule with a disable comment or by loosening a config file. If a token is missing, propose it in the pull request.
