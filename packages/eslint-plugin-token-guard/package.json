@@ -1,17 +1,34 @@
 {
   "name": "eslint-plugin-token-guard",
   "version": "0.1.0",
-  "description": "ESLint rules that reject hardcoded colours, sizes, fonts and inline styles, in JS/TS, JSX and Astro templates",
+  "description": "ESLint plugin that keeps AI coding agents on your design system: rejects hardcoded colors, sizes, fonts and inline styles, and tells the agent how to fix them with design tokens.",
   "keywords": [
+    "ai-agents",
+    "ai-coding",
     "astro",
+    "claude-code",
+    "coding-agents",
+    "css-variables",
+    "cursor",
     "design-system",
     "design-tokens",
     "eslint",
     "eslint-plugin",
-    "eslintplugin"
+    "eslintplugin",
+    "guardrails",
+    "llm",
+    "react"
   ],
+  "homepage": "https://github.com/luizfranzon/eslint-plugin-token-guard#readme",
+  "bugs": {
+    "url": "https://github.com/luizfranzon/eslint-plugin-token-guard/issues"
+  },
   "license": "MIT",
   "author": "Luiz Fernando Franzon",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/luizfranzon/eslint-plugin-token-guard.git"
+  },
   "files": [
     "dist",
     "docs"

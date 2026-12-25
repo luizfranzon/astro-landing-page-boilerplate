@@ -4,9 +4,9 @@
 
 # eslint-plugin-token-guard
 
-**Keep hardcoded design values out of your code.**
+**Guardrails that keep AI coding agents on your design system.**
 
-Rejects literal colours, sizes, fonts and inline styles, and tells you (or your coding agent) how to fix them.
+Rejects hardcoded colours, sizes, fonts and inline styles, and tells the agent how to fix each one with your design tokens. Works just as well for people.
 
 ![ESLint 9+](https://img.shields.io/badge/ESLint-9%2B-4B32C3?logo=eslint&logoColor=white)
 ![Written in TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)
