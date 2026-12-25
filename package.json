@@ -13,7 +13,7 @@
     "check": "astro check",
     "lint": "oxlint --deny-warnings && eslint src --no-inline-config --max-warnings 0",
     "lint:tokens": "stylelint \"{src,public}/**/*.{css,astro,html}\" --ignore-disables --allow-empty-input && node scripts/check-tokens.mjs",
-    "test:tokens": "node --test scripts/check-tokens.test.mjs && npm run validate -w eslint-plugin-token-guard",
+    "test:tokens": "node --test scripts/check-tokens.test.mjs && npm run check -w eslint-plugin-token-guard",
     "format": "oxfmt",
     "verify": "npm run build:plugin && npm run check && npm run lint && npm run lint:tokens && npm run test:tokens && npm run knip && oxfmt --check && npm run build",
     "build:plugin": "npm run build -w eslint-plugin-token-guard",
