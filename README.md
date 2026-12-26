@@ -13,17 +13,19 @@ npm run preview  # serves the build locally
 
 ```
 src/
-  components/  small reusable pieces (Container, Seo)
-  config/      site name, language and locale
+  components/  pieces used across pages (Header, Footer, Container, Seo, JsonLd)
   layouts/     page shell: head, header, main and footer
-  pages/       one file per URL, plus 404 and robots.txt
-  sections/    blocks that make up a page (Header, Hero, Footer)
+  lib/         site data (name, language, contact) and navigation
+  pages/       one file per URL, plus 404 and robots.txt; page content lives here
+  sections/    page blocks that receive content through props (Hero, Faq)
   styles/      tokens and global styles
 ```
 
+Header and footer links come from `nav` in `src/lib/site.ts`. To add tags to one page's `<head>`, use `slot="head"`.
+
 ## Cloudflare
 
-`wrangler.jsonc` serves `dist/` as static assets on Cloudflare Workers. URLs end with a trailing slash: `/about` redirects to `/about/`, so write internal links as `/about/`. Unknown URLs get the 404 page.
+`wrangler.jsonc` serves `dist/` as static assets on Cloudflare Workers. URLs end with a trailing slash: `/about` redirects to `/about/`, so write internal links as `/about/`. Unknown URLs get the 404 page. `public/_headers` keeps `workers.dev` and `pages.dev` addresses out of search results.
 
 ```sh
 npm run build

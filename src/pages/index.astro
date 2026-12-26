@@ -1,11 +1,22 @@
 ---
-import { SITE } from '../config/site';
-import BaseLayout from '../layouts/BaseLayout.astro';
+import JsonLd from '../components/JsonLd.astro';
+import Layout from '../layouts/Layout.astro';
+import { site } from '../lib/site';
+import Faq from '../sections/Faq.astro';
 import Hero from '../sections/Hero.astro';
 
 const description = 'Replace with one or two sentences about the product and who it is for.';
+
+const faq = [
+  { question: 'Replace with a common question?', answer: 'Replace with a short, direct answer.' },
+  { question: 'Replace with another question?', answer: 'Replace with a short, direct answer.' },
+];
+
+const website = { '@type': 'WebSite', name: site.name, url: Astro.site?.href };
 ---
 
-<BaseLayout title={SITE.name} description={description}>
-  <Hero title={SITE.name} description={description} />
-</BaseLayout>
+<Layout title={site.name} description={description}>
+  <JsonLd slot="head" data={website} />
+  <Hero title={site.name} description={description} />
+  <Faq title="Frequently asked questions" items={faq} />
+</Layout>

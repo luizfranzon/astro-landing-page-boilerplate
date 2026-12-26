@@ -1,6 +1,6 @@
 ---
 import type { ImageMetadata } from 'astro';
-import { SITE } from '../config/site';
+import { site } from '../lib/site';
 
 export interface Props {
   title: string;
@@ -21,8 +21,8 @@ const imageUrl = image && new URL(image.src.src, Astro.site).href;
 {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonicalUrl} />}
 
 <meta property="og:type" content={type} />
-<meta property="og:site_name" content={SITE.name} />
-<meta property="og:locale" content={SITE.locale} />
+<meta property="og:site_name" content={site.name} />
+<meta property="og:locale" content={site.locale} />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
 <meta property="og:url" content={canonicalUrl} />
