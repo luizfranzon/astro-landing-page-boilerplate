@@ -8,7 +8,6 @@ export default {
   extends: ['stylelint-config-standard', 'stylelint-config-html/astro'],
   plugins: ['stylelint-declaration-strict-value'],
   rules: {
-    // Colours: only var(--token)
     'color-no-hex': true,
     'color-named': 'never',
     'function-disallowed-list': [
@@ -24,16 +23,13 @@ export default {
       'color',
     ],
 
-    // Sizes and durations: no absolute units. %, fr, vw, vh stay allowed for layout.
     'unit-disallowed-list': [
       ['px', 'rem', 'em', 'pt', 'pc', 'cm', 'mm', 'in', 'q', 'ex', 'ch', 'lh', 'rlh', 'ms', 's'],
       { ignoreMediaFeatureNames: { rem: widthFeatures } },
     ],
     'media-feature-name-value-allowed-list': { '/width/': breakpoints },
 
-    // Typography: only var(--token)
     'property-disallowed-list': [
-      // `font` shorthand hides literals; local custom properties would bypass the tokens file
       ['font', '/^--/'],
       {
         message: (property) => `"${property}" is not allowed here. Use tokens from ${TOKEN_FILES.join(', ')}`,

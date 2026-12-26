@@ -1,16 +1,5 @@
 {
   "$schema": "./node_modules/knip/schema.json",
-  "workspaces": {
-    ".": {
-      "entry": ["scripts/*.test.mjs", ".claude/hooks/*.mjs"],
-      "project": ["src/**/*.{astro,ts,js}", "scripts/**/*.mjs", ".claude/**/*.mjs"]
-    },
-    "packages/eslint-plugin-token-guard": {
-      "entry": ["src/index.ts", "test/**/*.test.ts"],
-      "project": ["src/**/*.ts", "test/**/*.ts"]
-    }
-  },
-  "ignoreIssues": {
-    "packages/eslint-plugin-token-guard/src/constants/enums.ts": ["enumMembers"]
-  }
+  "entry": ["scripts/*.test.mjs", ".claude/hooks/*.mjs"],
+  "project": ["src/**/*.{astro,ts,js}", "scripts/**/*.mjs", ".claude/**/*.mjs"]
 }

@@ -1,0 +1,17 @@
+---
+/* @case Z01 script rule silenced by a comment */
+// eslint-disable-next-line
+const z01 = '#ff6600';
+---
+
+<!-- @case Z02 template rule silenced by a comment -->
+<!-- eslint-disable -->
+<div style="color: red">{z01}</div>
+
+<style>
+  /* @case Z03 style rule silenced by a comment */
+  /* stylelint-disable */
+  .z03 {
+    margin: 13px;
+  }
+</style>

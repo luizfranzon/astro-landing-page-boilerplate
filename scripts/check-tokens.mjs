@@ -1,5 +1,3 @@
-// What neither Stylelint nor ESLint (eslint-plugin-token-guard) covers:
-// unknown tokens, suppression comments and literals inside .svg files.
 import { readdirSync, readFileSync } from 'node:fs';
 import { extname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -20,7 +18,6 @@ const SVG_RULES = [
 const SUPPRESSION =
   /\b(?:eslint|oxlint|stylelint)-disable|@ts-(?:ignore|nocheck|expect-error)|\b(?:oxfmt|prettier)-ignore/g;
 
-// Keeps line numbers while removing text that must not be scanned.
 const blank = (text) => text.replace(/[^\n]/g, ' ');
 
 const lineOf = (text, index) => text.slice(0, index).split('\n').length;
@@ -41,7 +38,6 @@ export function checkSource(file, source, knownTokens) {
 
   if (ext !== '.svg') return problems;
 
-  // anchors and HTML entities are not colours
   const scanned = noComments.replace(
     /\b(?:xlink:href|href)\s*=\s*(?:"[^"]*"|'[^']*')|&#x?[0-9a-f]+;/gi,
     blank,

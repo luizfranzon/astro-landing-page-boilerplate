@@ -1,4 +1,3 @@
-// Proves the guard rails still reject literals, so a config change cannot silently disable them.
 import assert from 'node:assert/strict';
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -72,11 +71,10 @@ for (const [name, [file, code]] of Object.entries(badForScript)) {
   });
 }
 
-// Runs the project's real ESLint config, so markup rules cannot be switched off unnoticed.
 const eslint = new ESLint({ allowInlineConfig: false });
 
-async function tokenRules(code) {
-  const [result] = await eslint.lintText(code, { filePath: 'src/components/Sample.astro' });
+async function tokenRules(code, filePath = 'src/components/Sample.astro') {
+  const [result] = await eslint.lintText(code, { filePath });
   assert.equal(result.fatalErrorCount, 0);
   return result.messages.map((message) => message.ruleId).filter((id) => id?.startsWith('token-guard/'));
 }
@@ -94,6 +92,12 @@ for (const [name, code] of Object.entries(badMarkup)) {
     assert.notDeepEqual(await tokenRules(code), []);
   });
 }
+
+test('eslint rejects literals and unknown tokens in .css files', async () => {
+  for (const code of ['a { color: #fff; }', 'a { color: var(--color-nope); }']) {
+    assert.ok((await tokenRules(code, 'src/components/Sample.css')).includes('token-guard/no-literal-css'));
+  }
+});
 
 test('eslint ignores anchors, page text, image sizes and currentColor', async () => {
   const code =

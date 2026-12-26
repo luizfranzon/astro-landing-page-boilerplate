@@ -1,4 +1,3 @@
-// Stop hook: the agent cannot finish while `npm run verify` fails (exit code 2 sends the output back).
 import { spawnSync } from 'node:child_process';
 
 const result = spawnSync('npm run verify', {

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- @case S01 hex fill in an svg file -->
+  <rect width="4" height="4" fill="#ff6600" />
+  <!-- @case S02 named colour in an svg style attribute -->
+  <rect width="4" height="4" style="fill: tomato" />
+  <!-- @case S03 named colour in an svg style element -->
+  <style>.a { stroke: rebeccapurple; }</style>
+</svg>

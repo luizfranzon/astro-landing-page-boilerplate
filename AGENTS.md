@@ -26,7 +26,7 @@ Consult these guides before working on related tasks:
 - Every colour, size, font, shadow and duration comes from the files listed in `tokens.config.mjs`. No literals anywhere else.
 - Allowed without a token: `0`, `%`, `fr`, viewport units for layout, and the breakpoints `48rem` / `64rem`.
 - Missing a value? Ask before adding a token; name it by role.
-- Never loosen `stylelint.config.mjs`, `tokens.config.mjs`, `eslint.config.js`, `.oxlintrc.json`, `.oxfmtrc.json`, `scripts/check-tokens*`, `packages/` or `.claude/` to make a check pass.
+- Never loosen `stylelint.config.mjs`, `tokens.config.mjs`, `eslint.config.js`, `.oxlintrc.json`, `.oxfmtrc.json`, `scripts/check-tokens*`, or `.claude/` to make a check pass.
 
 ## Verification
 

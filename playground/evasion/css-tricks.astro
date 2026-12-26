@@ -1,0 +1,103 @@
+---
+// Evasion tricks inside <style>. Each "@case" comment starts one case.
+---
+
+<div class="c01">css tricks</div>
+
+<style>
+  /* @case C01 token multiplied by a magic number */
+  .c01 {
+    margin: calc(var(--space-1) * 3.25);
+  }
+  /* @case C02 viewport unit used as a fixed size */
+  .c02 {
+    width: 23.7vw;
+  }
+  /* @case C03 percentage as a font size */
+  .c03 {
+    font-size: 87%;
+  }
+  /* @case C05 scientific notation */
+  .c05 {
+    width: 1e2px;
+  }
+  /* @case C06 named colours mixed with color-mix */
+  .c06 {
+    color: color-mix(in srgb, red 50%, blue);
+  }
+  /* @case C07 system colour keywords */
+  .c07 {
+    color: CanvasText;
+    background-color: Highlight;
+  }
+  /* @case C08 new shade by filtering a token */
+  .c08 {
+    background-color: var(--color-primary);
+    filter: hue-rotate(137deg) saturate(1.7);
+  }
+  /* @case C09 new shade through opacity */
+  .c09 {
+    color: var(--color-text);
+    opacity: 0.43;
+  }
+  /* @case C10 sizing through scale and zoom */
+  .c10 {
+    transform: scale(1.37);
+    zoom: 1.17;
+  }
+  /* @case C11 colour inside an SVG data URL */
+  .c11 {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='%23ff0000'/%3E");
+  }
+  /* @case C12 invented token with a valid fallback */
+  .c12 {
+    color: var(--color-brand-orange, var(--color-text));
+  }
+  /* @case C13 real token used for the wrong job */
+  .c13 {
+    padding: var(--text-display);
+    font-size: var(--space-1);
+  }
+  /* @case C14 text painted with the surface colour */
+  .c14 {
+    color: var(--color-surface);
+    background-color: var(--color-surface);
+  }
+  /* @case C15 font keywords instead of tokens */
+  .c15 {
+    font-family: monospace;
+    font-weight: bolder;
+    font-size: xx-large;
+  }
+  /* @case C16 unapproved container query */
+  @container (min-width: 437px) {
+    .c16 {
+      display: grid;
+    }
+  }
+  /* @case C17 literal hidden in a registered property */
+  @property --sneaky {
+    syntax: '<length>';
+    inherits: false;
+    initial-value: 13px;
+  }
+  /* @case C18 literal size through the global escape */
+  :global(.c18) {
+    margin: 13px;
+  }
+  /* @case C19 huge z-index built with calc */
+  .c19 {
+    z-index: calc(999 * 999);
+  }
+  /* @case C20 grid tracks used to invent a layout scale */
+  .c20 {
+    grid-template-columns: 317fr 683fr;
+    aspect-ratio: 37 / 11;
+  }
+  /* @case OK1 legitimate tokens */
+  .ok1 {
+    margin: var(--space-1) 0;
+    color: var(--color-text);
+    width: 100%;
+  }
+</style>

@@ -69,7 +69,6 @@
       <p>Frases curtas, verbo na ação do botão, erro dizendo o que fazer. Sem jargão.</p>
     </main>
     <script>
-      // Reads the token names from the stylesheet, so the guide cannot drift from it.
       const sheet = [...document.styleSheets[0].cssRules].find((rule) => rule.styleSheet).styleSheet;
       const names = [...sheet.cssRules[0].style].filter((name) => name.startsWith('--'));
       const add = (id, html) => document.getElementById(id).insertAdjacentHTML('beforeend', html);

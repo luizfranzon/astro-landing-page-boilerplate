@@ -1,0 +1,7 @@
+# Landing Page
+
+> Replace with one or two sentences: what the product is, who it is for, and what problem it solves.
+
+## Pages
+
+- [Home](/): Overview of the product

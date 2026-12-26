@@ -9,6 +9,27 @@ npm run build    # outputs to ./dist/
 npm run preview  # serves the build locally
 ```
 
+## Structure
+
+```
+src/
+  components/  small reusable pieces (Container, Seo)
+  config/      site name, language and locale
+  layouts/     page shell: head, header, main and footer
+  pages/       one file per URL, plus 404 and robots.txt
+  sections/    blocks that make up a page (Header, Hero, Footer)
+  styles/      tokens and global styles
+```
+
+## Cloudflare
+
+`wrangler.jsonc` serves `dist/` as static assets on Cloudflare Workers. URLs end with a trailing slash: `/about` redirects to `/about/`, so write internal links as `/about/`. Unknown URLs get the 404 page.
+
+```sh
+npm run build
+npx wrangler deploy
+```
+
 ## Contributing
 
 1. Install the dependencies with `npm install`.
