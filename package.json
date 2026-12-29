@@ -26,7 +26,7 @@
     "eslint": "^10.17.0",
     "eslint-plugin-astro": "^3.2.3",
     "eslint-plugin-jsx-a11y-x": "^0.2.1",
-    "eslint-plugin-token-guard": "^0.2.0",
+    "eslint-plugin-token-guard": "^0.3.0",
     "knip": "^6.58.0",
     "oxfmt": "^0.84.0",
     "oxlint": "^1.99.0",

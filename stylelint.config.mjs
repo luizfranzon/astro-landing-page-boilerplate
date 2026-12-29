@@ -1,6 +1,5 @@
-import { TOKEN_FILES } from './tokens.config.mjs';
+import { BREAKPOINTS, TOKEN_FILES } from './tokens.config.mjs';
 
-const breakpoints = ['48rem', '64rem'];
 const widthFeatures = ['width', 'min-width', 'max-width'];
 
 /** @type {import('stylelint').Config} */
@@ -27,7 +26,7 @@ export default {
       ['px', 'rem', 'em', 'pt', 'pc', 'cm', 'mm', 'in', 'q', 'ex', 'ch', 'lh', 'rlh', 'ms', 's'],
       { ignoreMediaFeatureNames: { rem: widthFeatures } },
     ],
-    'media-feature-name-value-allowed-list': { '/width/': breakpoints },
+    'media-feature-name-value-allowed-list': { '/width/': BREAKPOINTS },
 
     'property-disallowed-list': [
       ['font', '/^--/'],
