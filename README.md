@@ -35,6 +35,10 @@ Brazilian Portuguese is the default and has no URL prefix; English lives under `
 
 To add a language, add it to `src/i18n/config.ts`, create its dictionary, register it in `src/i18n/utils.ts` and add its `404.astro` under `src/pages/<prefix>/`.
 
+## Analytics
+
+[Cloudflare Web Analytics](https://developers.cloudflare.com/web-analytics/) counts visits without cookies. In the Cloudflare dashboard, add the site under Web Analytics and put the token from the JS snippet in `analyticsToken` in `src/lib/site.ts`. The script loads only in the production build. If Cloudflare already injects it automatically for your domain, leave the token empty so visits are not counted twice.
+
 ## Cloudflare
 
 `wrangler.jsonc` serves `dist/` as static assets on Cloudflare Workers. URLs end with a trailing slash: `/about` redirects to `/about/`, so write internal links as `/about/`. Unknown URLs get the 404 page. `public/_headers` keeps `workers.dev` and `pages.dev` addresses out of search results.
