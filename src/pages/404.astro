@@ -1,15 +1,5 @@
 ---
-import Container from '../components/Container.astro';
-import Layout from '../layouts/Layout.astro';
-import { site } from '../lib/site';
-
-const description = 'The page you are looking for does not exist or has moved.';
+import NotFound from '../sections/NotFound.astro';
 ---
 
-<Layout title={`Page not found | ${site.name}`} description={description} noindex>
-  <Container>
-    <h1>Page not found</h1>
-    <p>{description}</p>
-    <a href="/">Back to home</a>
-  </Container>
-</Layout>
+<NotFound />

@@ -4,4 +4,5 @@
 
 ## Pages
 
-- [Home](/): Overview of the product
+- [Início](/): Overview of the product in Brazilian Portuguese
+- [Home](/en/): Overview of the product in English

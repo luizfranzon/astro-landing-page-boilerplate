@@ -1,5 +1,7 @@
 ---
 import type { ImageMetadata } from 'astro';
+import { defaultLocale, localeCodes, locales } from '../i18n/config';
+import { localizePath, toLocale, unlocalizePath } from '../i18n/utils';
 import { site } from '../lib/site';
 
 export interface Props {
@@ -14,15 +16,33 @@ const { title, description, type = 'website', image, noindex = false } = Astro.p
 
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site).href;
 const imageUrl = image && new URL(image.src.src, Astro.site).href;
+
+const locale = toLocale(Astro.currentLocale);
+const path = unlocalizePath(Astro.url.pathname);
+const urlFor = (code: typeof locale) => new URL(localizePath(path, code), Astro.site).href;
 ---
 
 <title>{title}</title>
 <meta name="description" content={description} />
 {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonicalUrl} />}
 
+{!noindex && (
+  <>
+    {localeCodes.map((code) => (
+      <link rel="alternate" hreflang={locales[code].lang} href={urlFor(code)} />
+    ))}
+    <link rel="alternate" hreflang="x-default" href={urlFor(defaultLocale)} />
+  </>
+)}
+
 <meta property="og:type" content={type} />
 <meta property="og:site_name" content={site.name} />
-<meta property="og:locale" content={site.locale} />
+<meta property="og:locale" content={locales[locale].ogLocale} />
+{localeCodes
+  .filter((code) => code !== locale)
+  .map((code) => (
+    <meta property="og:locale:alternate" content={locales[code].ogLocale} />
+  ))}
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
 <meta property="og:url" content={canonicalUrl} />

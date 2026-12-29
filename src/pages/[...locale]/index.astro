@@ -1,0 +1,28 @@
+---
+import JsonLd from '../../components/JsonLd.astro';
+import { locales } from '../../i18n/config';
+import { getDictionary, localeStaticPaths, localizePath, toLocale } from '../../i18n/utils';
+import Layout from '../../layouts/Layout.astro';
+import { site } from '../../lib/site';
+import Faq from '../../sections/Faq.astro';
+import Hero from '../../sections/Hero.astro';
+
+export const getStaticPaths = localeStaticPaths;
+
+const locale = toLocale(Astro.currentLocale);
+const t = getDictionary(locale);
+const { description } = t.home;
+
+const website = {
+  '@type': 'WebSite',
+  name: site.name,
+  url: new URL(localizePath('/', locale), Astro.site).href,
+  inLanguage: locales[locale].lang,
+};
+---
+
+<Layout title={site.name} description={description}>
+  <JsonLd slot="head" data={website} />
+  <Hero title={site.name} description={description} />
+  <Faq title={t.faq.title} items={t.faq.items} />
+</Layout>

@@ -1,17 +1,21 @@
 ---
+import { formatDate } from '../i18n/format';
+import { getDictionary, localizePath, toLocale } from '../i18n/utils';
 import { nav, site } from '../lib/site';
 import Container from './Container.astro';
 
-const year = new Date().getFullYear();
+const locale = toLocale(Astro.currentLocale);
+const t = getDictionary(locale);
+const year = formatDate(Date.now(), locale, { year: 'numeric' });
 ---
 
 <footer>
   <Container>
-    <nav aria-label="Footer">
+    <nav aria-label={t.nav.footerLabel}>
       <ul>
         {nav.map((item) => (
           <li>
-            <a href={item.href}>{item.label}</a>
+            <a href={localizePath(item.href, locale)}>{t.nav[item.key]}</a>
           </li>
         ))}
       </ul>

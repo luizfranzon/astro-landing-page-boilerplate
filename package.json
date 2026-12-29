@@ -11,8 +11,9 @@
     "lint": "oxlint --deny-warnings && eslint src --no-inline-config --max-warnings 0",
     "lint:tokens": "stylelint \"{src,public}/**/*.{css,astro,html}\" --ignore-disables --allow-empty-input && node scripts/check-tokens.mjs",
     "test:tokens": "node --test scripts/check-tokens.test.mjs",
+    "test:i18n": "node --test src/i18n/i18n.test.ts",
     "format": "oxfmt",
-    "verify": "npm run check && npm run lint && npm run lint:tokens && npm run test:tokens && npm run knip && oxfmt --check && npm run build",
+    "verify": "npm run check && npm run lint && npm run lint:tokens && npm run test:tokens && npm run test:i18n && npm run knip && oxfmt --check && npm run build",
     "knip": "knip",
     "validate": "npm run format && npm run verify"
   },

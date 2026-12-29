@@ -1,19 +1,42 @@
 ---
+import { localeCodes, locales } from '../i18n/config';
+import { getDictionary, localizePath, toLocale, unlocalizePath } from '../i18n/utils';
 import { nav, site } from '../lib/site';
 import Container from './Container.astro';
 
 const path = Astro.url.pathname;
+const locale = toLocale(Astro.currentLocale);
+const t = getDictionary(locale);
 ---
 
 <header>
   <Container>
-    <a href="/">{site.name}</a>
-    <nav aria-label="Main">
+    <a href={localizePath('/', locale)}>{site.name}</a>
+    <nav aria-label={t.nav.mainLabel}>
       <ul>
-        {nav.map((item) => (
+        {nav.map((item) => {
+          const href = localizePath(item.href, locale);
+          return (
+            <li>
+              <a href={href} aria-current={path === href ? 'page' : undefined}>
+                {t.nav[item.key]}
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
+    <nav aria-label={t.nav.languageLabel}>
+      <ul>
+        {localeCodes.map((code) => (
           <li>
-            <a href={item.href} aria-current={path === item.href ? 'page' : undefined}>
-              {item.label}
+            <a
+              href={localizePath(unlocalizePath(path), code)}
+              hreflang={locales[code].lang}
+              lang={locales[code].lang}
+              aria-current={code === locale ? 'true' : undefined}
+            >
+              {locales[code].label}
             </a>
           </li>
         ))}

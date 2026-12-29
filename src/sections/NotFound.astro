@@ -1,0 +1,17 @@
+---
+import Container from '../components/Container.astro';
+import { getDictionary, localizePath, toLocale } from '../i18n/utils';
+import Layout from '../layouts/Layout.astro';
+import { site } from '../lib/site';
+
+const locale = toLocale(Astro.currentLocale);
+const { notFound } = getDictionary(locale);
+---
+
+<Layout title={`${notFound.title} | ${site.name}`} description={notFound.description} noindex>
+  <Container>
+    <h1>{notFound.title}</h1>
+    <p>{notFound.description}</p>
+    <a href={localizePath('/', locale)}>{notFound.back}</a>
+  </Container>
+</Layout>
