@@ -1,8 +1,0 @@
-# Landing Page
-
-> Replace with one or two sentences: what the product is, who it is for, and what problem it solves.
-
-## Pages
-
-- [Início](/): Overview of the product in Brazilian Portuguese
-- [Home](/en/): Overview of the product in English

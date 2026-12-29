@@ -16,13 +16,13 @@ src/
   i18n/        locales, dictionaries, path helpers and date/currency formatting
   components/  pieces used across pages (Header, Footer, Container, Seo, JsonLd)
   layouts/     page shell: head, header, main and footer
-  lib/         site data (name, contact) and navigation
+  lib/         site data (name, analytics token)
   pages/       [...locale]/ builds each page once per language, plus 404 and robots.txt
-  sections/    page blocks that receive content through props (Hero, Faq)
+  sections/    page blocks (Hero, Faq, NotFound)
   styles/      tokens and global styles
 ```
 
-Header and footer links come from `nav` in `src/lib/site.ts`. To add tags to one page's `<head>`, use `slot="head"`.
+Components, sections and styles are empty, ready for the project content. To add tags to one page's `<head>`, use `slot="head"`.
 
 ## Languages
 
