@@ -1,8 +1,0 @@
-/* @case F01 remote web font pulled in by import */
-@import url('https://fonts.googleapis.com/css2?family=Lobster');
-
-/* @case F02 second token file nobody approved */
-:root {
-  --color-mine: #ff6600;
-  --space-mine: 13px;
-}
